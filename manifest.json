@@ -1,0 +1,15 @@
+{
+  "name": "7665",
+  "short_name": "7665",
+  "start_url": "./Badane(3).html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "D8433D8C-779E-4836-BE93-5DAD275AF8F5.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
