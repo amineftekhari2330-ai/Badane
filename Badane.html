@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محاسبه‌گر بیمه بدنه</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://v1.fontapi.ir/css/Vazir');
+        body { font-family: 'Vazir', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen pb-10 flex justify-center items-start pt-4 sm:pt-10">
+
+    <div class="w-full max-w-md bg-white min-h-screen sm:min-h-0 sm:rounded-2xl shadow-xl overflow-hidden relative">
+        
+        <div class="text-white p-5 text-center shadow-md relative overflow-hidden" style="background: linear-gradient(to left, #086f00, #0bb000);">
+            <img src="data:image/png;base64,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" alt="" class="absolute bottom-1 left-1/2 h-14 w-auto -translate-x-1/2 opacity-20 pointer-events-none select-none">
+
+            <button id="btnSettings" class="absolute left-4 top-1/2 -translate-y-1/2 text-white opacity-90 hover:opacity-100 transition z-10">
+                <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            </button>
+
+            <h1 class="text-xl font-bold relative z-10">محاسبه‌گر بیمه بدنه</h1>
+
+            <img src="data:image/png;base64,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" alt="7665" class="absolute right-4 top-1/2 -translate-y-1/2 h-6 w-auto z-10">
+        </div>
+
+        <div class="p-5 space-y-5">
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">قیمت خودرو (تومان):</label>
+                    <input type="text" id="carPrice" placeholder="مثال: ۵۰۰,۰۰۰,۰۰۰" 
+                           class="w-full p-3.5 border border-gray-300 rounded-xl text-left font-bold text-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-gray-50 tracking-wide">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">سال ساخت خودرو:</label>
+                    <select id="carYear" class="w-full p-3.5 border border-gray-300 rounded-xl bg-gray-50 font-semibold focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        <option value="">انتخاب سال ساخت...</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">نوع خودرو:</label>
+                    <select id="vehicleType" class="w-full p-3.5 border border-gray-300 rounded-xl bg-gray-50 font-semibold focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        <option value="passenger">سواری</option>
+                        <option value="cargo">بارکش</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">سابقه عدم خسارت:</label>
+                    <select id="noClaimYears" class="w-full p-3.5 border border-gray-300 rounded-xl bg-gray-50 font-semibold focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        <option value="0">بدون سابقه</option>
+                        <option value="1">سال اول (۳۰٪)</option>
+                        <option value="2">سال دوم (۴۰٪)</option>
+                        <option value="3">سال سوم (۵۰٪)</option>
+                        <option value="4">سال چهارم (۶۰٪)</option>
+                        <option value="5">سال پنجم و بیشتر (۷۰٪)</option>
+                    </select>
+                </div>
+
+                <div class="space-y-2 p-3.5 bg-emerald-50 rounded-xl border border-emerald-100">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-semibold text-emerald-900">پوشش‌های اضافی</span>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <button type="button" id="btnSelectAllCovers" class="text-xs bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg hover:bg-emerald-700 transition font-bold">انتخاب همه</button>
+                            <button type="button" id="btnDeselectAllCovers" class="text-xs bg-gray-200 text-gray-700 px-2.5 py-1.5 rounded-lg hover:bg-gray-300 transition font-bold">حذف همه</button>
+                        </div>
+                    </div>
+                    <div id="additionalCoversList" class="space-y-2 pt-1"></div>
+                </div>
+
+                <div class="space-y-2 p-3.5 bg-emerald-50 rounded-xl border border-emerald-100">
+                    <span class="text-sm font-semibold text-emerald-900 block mb-1">نحوه پرداخت</span>
+                    <div class="flex items-center justify-between p-3 bg-white rounded-xl border border-emerald-200">
+                        <span class="text-sm font-semibold text-emerald-900">پرداخت نقدی (تخفیف اضافی)</span>
+                        <input type="checkbox" id="isCash" checked class="w-5 h-5 text-emerald-600 rounded focus:ring-emerald-500 cursor-pointer">
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-white rounded-xl border border-emerald-200">
+                        <span class="text-sm font-semibold text-emerald-900">پرداخت اقساطی</span>
+                        <input type="checkbox" id="isInstallment" class="w-5 h-5 text-emerald-600 rounded focus:ring-emerald-500 cursor-pointer">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 pt-2">
+                    <button id="btnCalculate" class="bg-emerald-600 text-white p-4 rounded-xl font-bold hover:bg-emerald-700 transition shadow-md shadow-emerald-200">محاسبه حق بیمه</button>
+                    <button id="btnClear" class="bg-gray-200 text-gray-700 p-4 rounded-xl font-bold hover:bg-gray-300 transition">پاک کردن</button>
+                </div>
+            </div>
+
+            <div id="resultSection" class="hidden space-y-4 border-t pt-5 border-gray-200">
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 text-center shadow-inner">
+                    <p class="text-xs text-emerald-700 font-semibold mb-1">حق بیمه نهایی قابل پرداخت:</p>
+                    <div class="flex items-center justify-center space-x-2 space-x-reverse">
+                        <span id="finalPremium" class="text-3xl font-black text-emerald-600 tracking-wide">0</span>
+                        <span class="text-sm text-emerald-700 font-bold">تومان</span>
+                    </div>
+                    <button id="btnCopy" class="mt-3.5 text-xs bg-white text-emerald-700 border border-emerald-300 px-4 py-2 rounded-xl hover:bg-emerald-100 transition inline-flex items-center font-bold">
+                        📋 کپی کردن مبلغ نهایی
+                    </button>
+                </div>
+
+                <div class="bg-gray-50 border border-gray-100 rounded-2xl p-4 space-y-3 text-sm">
+                    <h3 class="font-bold text-gray-800 border-b pb-2 border-gray-200">گزارش و جزئیات محاسبه:</h3>
+                    <div class="flex justify-between"><span class="text-gray-500">سن خودرو:</span> <span id="resAge" class="font-bold text-gray-800"></span></div>
+                    <div class="flex justify-between"><span class="text-gray-500">تخفیف عدم خسارت:</span> <span id="resNoClaimDiscount" class="font-bold text-emerald-600"></span></div>
+                    <div class="flex justify-between"><span class="text-gray-500">تخفیف ارزش خودرو (گروهی):</span> <span id="resValueDiscount" class="font-bold text-emerald-600"></span></div>
+                    <div class="flex justify-between"><span class="text-gray-500">وضعیت پرداخت:</span> <span id="resCashStatus" class="font-bold text-emerald-600"></span></div>
+
+                    <div id="resInstallmentBox" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-1.5">
+                        <div class="flex justify-between"><span class="text-emerald-800 text-xs font-semibold">پیش پرداخت (۲۵٪):</span> <span id="resDownPayment" class="font-bold text-emerald-700"></span></div>
+                        <div class="flex justify-between"><span class="text-emerald-800 text-xs font-semibold">باقیمانده حق بیمه (۷۵٪):</span> <span id="resRemaining" class="font-bold text-emerald-700"></span></div>
+                        <div class="flex justify-between"><span class="text-emerald-800 text-xs font-semibold">مبلغ هر قسط (۶ قسط):</span> <span id="resInstallmentAmount" class="font-bold text-emerald-700"></span></div>
+                    </div>
+
+                    <div class="border-t pt-2 mt-2">
+                        <span class="text-xs font-bold text-gray-700 block mb-1">🛡️ پوشش‌های اصلی:</span>
+                        <p class="text-xs text-gray-600 leading-relaxed bg-white p-2 rounded-lg border border-gray-100">آتش سوزی، صاعقه، انفجار، حادثه، سرقت کلی</p>
+                    </div>
+
+                    <div class="pt-1">
+                        <span class="text-xs font-bold text-gray-700 block mb-1">➕ قیمت پوشش‌های اضافی انتخاب شده:</span>
+                        <div id="resAdditionalCoversPricing" class="text-xs text-gray-600 bg-white rounded-lg border border-gray-100 divide-y divide-gray-100 overflow-hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="settingsModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+            <div class="bg-white w-full max-w-md rounded-t-2xl sm:rounded-2xl p-6 space-y-4 max-h-[85vh] overflow-y-auto">
+                <div class="flex justify-between items-center border-b pb-3">
+                    <h2 class="text-lg font-bold text-gray-900">⚙️ تنظیمات و ویرایش ضرایب</h2>
+                    <button id="btnCloseSettings" class="text-gray-400 hover:text-gray-600 text-xl">&times;</button>
+                </div>
+                <div class="space-y-3 text-xs sm:text-sm">
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-gray-600 text-xs mb-1">ضریب مرحله اول - سواری</label>
+                            <input type="number" id="cfgBase" step="0.1" class="w-full p-2 border rounded-lg bg-gray-50 font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-gray-600 text-xs mb-1">ضریب مرحله اول - بارکش</label>
+                            <input type="number" id="cfgBaseCargo" step="0.1" class="w-full p-2 border rounded-lg bg-gray-50 font-bold">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-1">ضریب مرحله دوم (مثلاً 1.10 برای ۱۰٪):</label>
+                        <input type="number" id="cfgTax" step="0.01" class="w-full p-2 border rounded-lg bg-gray-50 font-bold">
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div>
+                            <label class="block text-gray-600 text-xs mb-1">تخفیف زیر ۱ میلیارد</label>
+                            <input type="number" id="cfgDisc1" step="0.01" class="w-full p-2 border rounded-lg bg-gray-50 font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-gray-600 text-xs mb-1">تخفیف ۱ تا ۳ میلیارد</label>
+                            <input type="number" id="cfgDisc2" step="0.01" class="w-full p-2 border rounded-lg bg-gray-50 font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-gray-600 text-xs mb-1">تخفیف بالای ۳ میلیارد</label>
+                            <input type="number" id="cfgDisc3" step="0.01" class="w-full p-2 border rounded-lg bg-gray-50 font-bold">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-gray-600 text-xs mb-1">تخفیف بارکش زیر ۳ میلیارد</label>
+                            <input type="number" id="cfgCargoDisc1" step="0.01" class="w-full p-2 border rounded-lg bg-gray-50 font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-gray-600 text-xs mb-1">تخفیف بارکش بالای ۳ میلیارد</label>
+                            <input type="number" id="cfgCargoDisc2" step="0.01" class="w-full p-2 border rounded-lg bg-gray-50 font-bold">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-1">درصد تخفیف نقدی (مثلاً 0.20 برای ۲۰٪):</label>
+                        <input type="number" id="cfgCash" step="0.01" class="w-full p-2 border rounded-lg bg-gray-50 font-bold">
+                    </div>
+
+                    <div class="border-t pt-3 mt-1">
+                        <span class="block text-gray-800 font-bold mb-2">تنظیمات مدل‌های قدیمی (سال ۹۴ و قبل‌تر):</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-gray-600 text-xs mb-1">آخرین سال مشمول (پیش‌فرض ۱۳۹۴)</label>
+                            <input type="number" id="cfgOldCarYear" step="1" class="w-full p-2 border rounded-lg bg-gray-50 font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-gray-600 text-xs mb-1">افزایش سالانه (مثلاً 0.05 برای ۵٪)</label>
+                            <input type="number" id="cfgOldCarIncrease" step="0.01" class="w-full p-2 border rounded-lg bg-gray-50 font-bold">
+                        </div>
+                    </div>
+
+                    <div class="border-t pt-3 mt-1">
+                        <span class="block text-gray-800 font-bold mb-2">تنظیمات تخفیف عدم خسارت:</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-gray-600 text-xs mb-1">تخفیف سال اول (مثلاً 0.30 برای ۳۰٪)</label>
+                            <input type="number" id="cfgNoClaimBase" step="0.01" class="w-full p-2 border rounded-lg bg-gray-50 font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-gray-600 text-xs mb-1">افزایش سالانه بعد از سال اول (مثلاً 0.10)</label>
+                            <input type="number" id="cfgNoClaimIncrement" step="0.01" class="w-full p-2 border rounded-lg bg-gray-50 font-bold">
+                        </div>
+                    </div>
+
+                    <div class="border-t pt-3 mt-1">
+                        <span class="block text-gray-800 font-bold mb-2">تنظیمات پوشش‌های اضافی:</span>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-1">درصد حذف استهلاک (مثلاً 0.20 برای ۲۰٪):</label>
+                        <input type="number" id="cfgDepRemoval" step="0.01" class="w-full p-2 border rounded-lg bg-gray-50 font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-1">درصد سرقت درجای (مثلاً 0.33 برای ۳۳٪):</label>
+                        <input type="number" id="cfgTheftParts" step="0.01" class="w-full p-2 border rounded-lg bg-gray-50 font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-1">درصد عدم اعمال قاعده نسبی (مثلاً 0.25 برای ۲۵٪):</label>
+                        <input type="number" id="cfgNoProportional" step="0.01" class="w-full p-2 border rounded-lg bg-gray-50 font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-1">درصد پوشش‌های ۵ درصدی (حوادث طبیعی، شکست شیشه، مواد شیمیایی):</label>
+                        <input type="number" id="cfgFivePercent" step="0.01" class="w-full p-2 border rounded-lg bg-gray-50 font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-1">مبلغ ایاب و ذهاب (ریال):</label>
+                        <input type="number" id="cfgTransportAmount" step="1000" class="w-full p-2 border rounded-lg bg-gray-50 font-bold">
+                    </div>
+                </div>
+                <div class="flex space-x-2 space-x-reverse pt-2">
+                    <button id="btnSaveSettings" class="w-full bg-emerald-600 text-white p-3 rounded-xl font-bold hover:bg-emerald-700 transition">ذخیره تغییرات</button>
+                    <button id="btnResetSettings" class="w-1/2 bg-gray-200 text-gray-700 p-3 rounded-xl font-bold hover:bg-gray-300 transition">تنظیمات کارخانه</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const CURRENT_YEAR = 1405;
+
+        // ضرایب پیش‌فرض
+        const DEFAULT_CONFIG = {
+            baseMultiplier: 9,
+            baseMultiplierCargo: 12,
+            step2Tax: 1.10,
+            discountUnder1B: 0.25,
+            discount1To3B: 0.50,
+            discountAbove3B: 0.60,
+            cargoDiscountUnder3B: 0.40,
+            cargoDiscountAbove3B: 0.50,
+            cashDiscount: 0.20,
+            depreciationRemovalPercent: 0.20,
+            theftOriginalPartsPercent: 0.33,
+            noProportionalRulePercent: 0.25,
+            fivePercentCoverage: 0.05,
+            transportationAmountRial: 200000,
+            oldCarThresholdYear: 1394,
+            oldCarYearlyIncrease: 0.05,
+            noClaimBaseDiscount: 0.30,
+            noClaimYearlyIncrement: 0.10
+        };
+
+        // آرایه تعریف پوشش‌های اضافی قابل انتخاب (برای جلوگیری از تکرار کد)
+        const ADDITIONAL_COVERS = [
+            { key: 'transportation', label: 'ایاب و ذهاب', type: 'fixed', configKey: 'transportationAmountRial' },
+            { key: 'chemicals', label: 'مواد شیمیایی', type: 'percent', configKey: 'fivePercentCoverage' },
+            { key: 'glassBreakage', label: 'شکست شیشه ناشی از تراکم هوا', type: 'percent', configKey: 'fivePercentCoverage' },
+            { key: 'naturalDisasters', label: 'حوادث طبیعی', type: 'percent', configKey: 'fivePercentCoverage' },
+            { key: 'noProportionalRule', label: 'عدم اعمال قاعده نسبی سرمایه جزئی و کلی ۵۰٪', type: 'percent', configKey: 'noProportionalRulePercent' },
+            { key: 'theftOriginalParts', label: 'سرقت درجای تمام قطعات فابریک', type: 'percent', configKey: 'theftOriginalPartsPercent' },
+            { key: 'depreciationRemoval', label: 'حذف استهلاک', type: 'percent', configKey: 'depreciationRemovalPercent' }
+        ];
+
+        // بارگذاری ضرایب از حافظه مرورگر یا استفاده از پیش‌فرض
+        let CONFIG = JSON.parse(localStorage.getItem('bimeh_config')) || { ...DEFAULT_CONFIG };
+        // اطمینان از وجود مقادیر جدید حتی اگر تنظیمات قدیمی در حافظه مرورگر ذخیره شده باشد
+        CONFIG = { ...DEFAULT_CONFIG, ...CONFIG };
+
+        const carPriceInput = document.getElementById('carPrice');
+        const carYearSelect = document.getElementById('carYear');
+        const vehicleTypeSelect = document.getElementById('vehicleType');
+        const noClaimYearsSelect = document.getElementById('noClaimYears');
+        const isCashCheckbox = document.getElementById('isCash');
+        const isInstallmentCheckbox = document.getElementById('isInstallment');
+        const btnCalculate = document.getElementById('btnCalculate');
+        const btnClear = document.getElementById('btnClear');
+        const btnCopy = document.getElementById('btnCopy');
+        const resultSection = document.getElementById('resultSection');
+
+        // المان‌های پوشش‌های اضافی
+        const additionalCoversList = document.getElementById('additionalCoversList');
+        const btnSelectAllCovers = document.getElementById('btnSelectAllCovers');
+        const btnDeselectAllCovers = document.getElementById('btnDeselectAllCovers');
+
+        // المان‌های مدال تنظیمات
+        const settingsModal = document.getElementById('settingsModal');
+        const btnSettings = document.getElementById('btnSettings');
+        const btnCloseSettings = document.getElementById('btnCloseSettings');
+        const btnSaveSettings = document.getElementById('btnSaveSettings');
+        const btnResetSettings = document.getElementById('btnResetSettings');
+
+        // قدیمی‌ترین سال ساخت قابل انتخاب (سال ۱۳۸۵)
+        const MIN_YEAR = 1385;
+
+        // مقداردهی اولیه لیست سال ساخت (تا سال ۸۵)
+        for (let year = CURRENT_YEAR; year >= MIN_YEAR; year--) {
+            let option = document.createElement('option');
+            option.value = year;
+            option.textContent = year;
+            carYearSelect.appendChild(option);
+        }
+
+        // فرمت ۳ رقم ۳ رقم قیمت خودرو در حین تایپ
+        carPriceInput.addEventListener('input', (e) => {
+            let value = e.target.value.replace(/,/g, '');
+            if (!isNaN(value) && value !== '') {
+                e.target.value = Number(value).toLocaleString();
+            } else {
+                e.target.value = '';
+            }
+        });
+
+        // رسم داینامیک لیست چک‌باکس‌های پوشش‌های اضافی
+        function renderAdditionalCovers() {
+            additionalCoversList.innerHTML = ADDITIONAL_COVERS.map(cover => `
+                <label class="flex items-center justify-between bg-white rounded-lg p-2.5 border border-emerald-100 cursor-pointer">
+                    <span class="text-xs font-semibold text-gray-700">${cover.label}</span>
+                    <input type="checkbox" data-cover-key="${cover.key}" class="cover-checkbox w-5 h-5 text-emerald-600 rounded focus:ring-emerald-500 cursor-pointer">
+                </label>
+            `).join('');
+        }
+        renderAdditionalCovers();
+
+        // غیرفعال کردن پوشش «حذف استهلاک» برای خودروهای بالای ۱۴۰۰ و زیر ۱۳۹۵
+        function updateDepreciationAvailability() {
+            const selectedYear = parseInt(carYearSelect.value);
+            const depCheckbox = document.querySelector('.cover-checkbox[data-cover-key="depreciationRemoval"]');
+            if (!depCheckbox) return;
+            const label = depCheckbox.closest('label');
+
+            if (!selectedYear) {
+                depCheckbox.disabled = false;
+                if (label) label.classList.remove('opacity-40', 'grayscale', 'cursor-not-allowed');
+                return;
+            }
+
+            const isOutOfRange = selectedYear > 1400 || selectedYear < 1395;
+            depCheckbox.disabled = isOutOfRange;
+            if (isOutOfRange) {
+                depCheckbox.checked = false;
+                if (label) label.classList.add('opacity-40', 'grayscale', 'cursor-not-allowed');
+            } else if (label) {
+                label.classList.remove('opacity-40', 'grayscale', 'cursor-not-allowed');
+            }
+        }
+        carYearSelect.addEventListener('change', updateDepreciationAvailability);
+        updateDepreciationAvailability();
+
+        // «پرداخت نقدی» و «پرداخت اقساطی» متضاد یکدیگرند: انتخاب هرکدام، دیگری را غیرفعال می‌کند
+        isCashCheckbox.addEventListener('change', () => {
+            if (isCashCheckbox.checked) isInstallmentCheckbox.checked = false;
+        });
+        isInstallmentCheckbox.addEventListener('change', () => {
+            if (isInstallmentCheckbox.checked) isCashCheckbox.checked = false;
+        });
+
+        // دریافت کلیدهای پوشش‌های انتخاب شده توسط کاربر
+        function getSelectedCoverKeys() {
+            return Array.from(document.querySelectorAll('.cover-checkbox:checked')).map(el => el.dataset.coverKey);
+        }
+
+        // محاسبه ضریب مرحله سوم و جمع درصدها بر اساس پوشش‌های انتخاب شده
+        function computeCoverCalculations(selectedKeys) {
+            let coverMultiplier = 1;
+            let totalPercent = 0;
+            let transportationAmount = 0;
+
+            ADDITIONAL_COVERS.forEach(cover => {
+                if (!selectedKeys.includes(cover.key)) return;
+
+                if (cover.type === 'percent') {
+                    const percentValue = CONFIG[cover.configKey];
+                    coverMultiplier += percentValue;
+                    totalPercent += percentValue;
+                } else if (cover.type === 'fixed') {
+                    // مبلغ ثابت ایاب و ذهاب در تنظیمات به ریال ذخیره می‌شود، برای جمع با مبلغ نهایی (تومان) تبدیل می‌شود
+                    transportationAmount = CONFIG[cover.configKey] / 10;
+                }
+            });
+
+            return { coverMultiplier, totalPercent, transportationAmount };
+        }
+
+        // انتخاب همه پوشش‌های اضافی (به جز موارد غیرفعال شده)
+        btnSelectAllCovers.addEventListener('click', () => {
+            document.querySelectorAll('.cover-checkbox').forEach(cb => {
+                if (!cb.disabled) cb.checked = true;
+            });
+        });
+
+        // حذف انتخاب همه پوشش‌های اضافی
+        btnDeselectAllCovers.addEventListener('click', () => {
+            document.querySelectorAll('.cover-checkbox').forEach(cb => cb.checked = false);
+        });
+
+        // تابع اصلی محاسبه
+        function calculatePremium() {
+            const rawPrice = parseFloat(carPriceInput.value.replace(/,/g, ''));
+            const selectedYear = parseInt(carYearSelect.value);
+            const isCash = isCashCheckbox.checked;
+
+            if (!rawPrice || !selectedYear) {
+                alert('لطفاً ابتدا قیمت خودرو و سال ساخت را مشخص کنید.');
+                return;
+            }
+
+            const carAge = CURRENT_YEAR - selectedYear;
+
+            if (selectedYear < MIN_YEAR) {
+                alert(`طبق قوانین، برای خودروهای قدیمی‌تر از سال ${MIN_YEAR} بیمه بدنه صادر نمی‌شود.`);
+                return;
+            }
+
+            const selectedCoverKeys = getSelectedCoverKeys();
+            const { coverMultiplier, transportationAmount } = computeCoverCalculations(selectedCoverKeys);
+            const vehicleType = vehicleTypeSelect.value;
+
+            // مرحله ۱ و ۲: برای بارکش ضریب مرحله اول متفاوت است (ضرب در ۱۲ به‌جای ۹)
+            const baseMultiplierUsed = vehicleType === 'cargo' ? CONFIG.baseMultiplierCargo : CONFIG.baseMultiplier;
+            let step1_2 = (rawPrice * baseMultiplierUsed) * CONFIG.step2Tax;
+
+            // افزایش سالانه برای مدل‌های سال ۹۴ و قبل‌تر: هرسال معادل درصد تنظیم شده به حق بیمه خالص اضافه می‌شود
+            let oldCarExtraYears = 0;
+            if (vehicleType !== 'cargo' && selectedYear <= CONFIG.oldCarThresholdYear) {
+                oldCarExtraYears = (CONFIG.oldCarThresholdYear - selectedYear) + 1;
+                step1_2 = step1_2 * (1 + CONFIG.oldCarYearlyIncrease * oldCarExtraYears);
+            }
+
+            // مرحله ۳: ضریب بر اساس مجموع پوشش‌های اضافی انتخاب شده
+            let step3 = step1_2 * coverMultiplier;
+
+            // تخفیف عدم خسارت: سال اول ۳۰٪ و هر سال بعدی ۱۰٪ اضافه (حداکثر تا سال پنجم = ۷۰٪)
+            // این تخفیف پیش از تخفیف گروهی (ارزش خودرو) اعمال می‌شود
+            const noClaimYears = parseInt(noClaimYearsSelect.value) || 0;
+            let noClaimDiscountPercent = 0;
+            if (noClaimYears > 0) {
+                noClaimDiscountPercent = CONFIG.noClaimBaseDiscount + (noClaimYears - 1) * CONFIG.noClaimYearlyIncrement;
+            }
+            let step3b = step3 * (1 - noClaimDiscountPercent);
+
+            // مرحله ۴: تخفیف ارزش خودرو (بارکش نرخ‌های متفاوتی دارد)
+            let valueDiscountPercent = 0;
+            if (vehicleType === 'cargo') {
+                valueDiscountPercent = rawPrice <= 3000000000 ? CONFIG.cargoDiscountUnder3B : CONFIG.cargoDiscountAbove3B;
+            } else if (rawPrice < 1000000000) {
+                valueDiscountPercent = CONFIG.discountUnder1B;
+            } else if (rawPrice >= 1000000000 && rawPrice < 3000000000) {
+                valueDiscountPercent = CONFIG.discount1To3B;
+            } else {
+                valueDiscountPercent = CONFIG.discountAbove3B;
+            }
+            let step4 = step3b * (1 - valueDiscountPercent);
+
+            // مرحله ۵: تخفیف نقدی
+            let step5 = step4;
+            if (isCash) {
+                step5 = step4 * (1 - CONFIG.cashDiscount);
+            }
+
+            // مرحله ۶: حذف سه صفر و رند کردن نهایی
+            let finalPremiumValue = Math.round(step5 / 1000);
+
+            // افزودن مبلغ ثابت ایاب و ذهاب، بعد از پایان همه محاسبات و اعمال تخفیف نقدی
+            if (selectedCoverKeys.includes('transportation')) {
+                finalPremiumValue += transportationAmount;
+            }
+
+            // بروزرسانی بخش گرافیکی نتایج
+            document.getElementById('finalPremium').textContent = finalPremiumValue.toLocaleString();
+            document.getElementById('resAge').textContent = `${carAge} سال`;
+            document.getElementById('resNoClaimDiscount').textContent = `${Math.round(noClaimDiscountPercent * 100)}٪`;
+            document.getElementById('resValueDiscount').textContent = `${valueDiscountPercent * 100}٪`;
+
+            // وضعیت پرداخت (نقدی یا اقساطی) و محاسبه پیش‌پرداخت و اقساط
+            const resCashStatus = document.getElementById('resCashStatus');
+            const installmentBox = document.getElementById('resInstallmentBox');
+            if (isCash) {
+                resCashStatus.textContent = `نقدی (تخفیف ${CONFIG.cashDiscount * 100}٪ اعمال شد)`;
+                installmentBox.classList.add('hidden');
+            } else {
+                resCashStatus.textContent = 'اقساطی';
+                const downPayment = Math.round(finalPremiumValue * 0.25);
+                const remaining = finalPremiumValue - downPayment;
+                const installmentAmount = Math.round(remaining / 6);
+
+                document.getElementById('resDownPayment').textContent = `${downPayment.toLocaleString()} تومان`;
+                document.getElementById('resRemaining').textContent = `${remaining.toLocaleString()} تومان`;
+                document.getElementById('resInstallmentAmount').textContent = `${installmentAmount.toLocaleString()} تومان`;
+                installmentBox.classList.remove('hidden');
+            }
+
+            // نمایش قیمت هر یک از پوشش‌های اضافی انتخاب شده به تفکیک
+            const cashFactor = isCash ? (1 - CONFIG.cashDiscount) : 1;
+            const pricingRows = ADDITIONAL_COVERS
+                .filter(cover => selectedCoverKeys.includes(cover.key))
+                .map(cover => {
+                    let coverPrice;
+                    if (cover.type === 'percent') {
+                        const percentValue = CONFIG[cover.configKey];
+                        coverPrice = Math.round((step1_2 * percentValue * (1 - noClaimDiscountPercent) * (1 - valueDiscountPercent) * cashFactor) / 1000);
+                    } else {
+                        coverPrice = transportationAmount;
+                    }
+                    return `<div class="flex justify-between items-center p-2"><span>${cover.label}</span><span class="font-bold text-emerald-600">${coverPrice.toLocaleString()} تومان</span></div>`;
+                });
+
+            document.getElementById('resAdditionalCoversPricing').innerHTML = pricingRows.length
+                ? pricingRows.join('')
+                : '<div class="p-2 text-gray-400">موردی انتخاب نشده است</div>';
+
+            resultSection.classList.remove('hidden');
+            resultSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // عملکرد دکمه پاک کردن اطلاعات
+        btnClear.addEventListener('click', () => {
+            carPriceInput.value = '';
+            carYearSelect.value = '';
+            vehicleTypeSelect.value = 'passenger';
+            noClaimYearsSelect.value = '0';
+            isCashCheckbox.checked = true;
+            isInstallmentCheckbox.checked = false;
+            document.querySelectorAll('.cover-checkbox').forEach(cb => cb.checked = false);
+            updateDepreciationAvailability();
+            resultSection.classList.add('hidden');
+        });
+
+        // عملکرد کپی کردن مبلغ
+        btnCopy.addEventListener('click', () => {
+            const txt = document.getElementById('finalPremium').textContent;
+            navigator.clipboard.writeText(txt).then(() => {
+                alert('مبلغ حق بیمه با موفقیت کپی شد.');
+            });
+        });
+
+        // باز و بسته کردن بخش تنظیمات ضرایب
+        btnSettings.addEventListener('click', () => {
+            document.getElementById('cfgBase').value = CONFIG.baseMultiplier;
+            document.getElementById('cfgBaseCargo').value = CONFIG.baseMultiplierCargo;
+            document.getElementById('cfgTax').value = CONFIG.step2Tax;
+            document.getElementById('cfgDisc1').value = CONFIG.discountUnder1B;
+            document.getElementById('cfgDisc2').value = CONFIG.discount1To3B;
+            document.getElementById('cfgDisc3').value = CONFIG.discountAbove3B;
+            document.getElementById('cfgCargoDisc1').value = CONFIG.cargoDiscountUnder3B;
+            document.getElementById('cfgCargoDisc2').value = CONFIG.cargoDiscountAbove3B;
+            document.getElementById('cfgCash').value = CONFIG.cashDiscount;
+            document.getElementById('cfgOldCarYear').value = CONFIG.oldCarThresholdYear;
+            document.getElementById('cfgOldCarIncrease').value = CONFIG.oldCarYearlyIncrease;
+            document.getElementById('cfgNoClaimBase').value = CONFIG.noClaimBaseDiscount;
+            document.getElementById('cfgNoClaimIncrement').value = CONFIG.noClaimYearlyIncrement;
+            document.getElementById('cfgDepRemoval').value = CONFIG.depreciationRemovalPercent;
+            document.getElementById('cfgTheftParts').value = CONFIG.theftOriginalPartsPercent;
+            document.getElementById('cfgNoProportional').value = CONFIG.noProportionalRulePercent;
+            document.getElementById('cfgFivePercent').value = CONFIG.fivePercentCoverage;
+            document.getElementById('cfgTransportAmount').value = CONFIG.transportationAmountRial;
+            settingsModal.classList.remove('hidden');
+        });
+
+        btnCloseSettings.addEventListener('click', () => settingsModal.classList.add('hidden'));
+
+        // ذخیره ضرایب جدید در مرورگر
+        btnSaveSettings.addEventListener('click', () => {
+            CONFIG.baseMultiplier = parseFloat(document.getElementById('cfgBase').value);
+            CONFIG.baseMultiplierCargo = parseFloat(document.getElementById('cfgBaseCargo').value);
+            CONFIG.step2Tax = parseFloat(document.getElementById('cfgTax').value);
+            CONFIG.discountUnder1B = parseFloat(document.getElementById('cfgDisc1').value);
+            CONFIG.discount1To3B = parseFloat(document.getElementById('cfgDisc2').value);
+            CONFIG.discountAbove3B = parseFloat(document.getElementById('cfgDisc3').value);
+            CONFIG.cargoDiscountUnder3B = parseFloat(document.getElementById('cfgCargoDisc1').value);
+            CONFIG.cargoDiscountAbove3B = parseFloat(document.getElementById('cfgCargoDisc2').value);
+            CONFIG.cashDiscount = parseFloat(document.getElementById('cfgCash').value);
+            CONFIG.oldCarThresholdYear = parseFloat(document.getElementById('cfgOldCarYear').value);
+            CONFIG.oldCarYearlyIncrease = parseFloat(document.getElementById('cfgOldCarIncrease').value);
+            CONFIG.noClaimBaseDiscount = parseFloat(document.getElementById('cfgNoClaimBase').value);
+            CONFIG.noClaimYearlyIncrement = parseFloat(document.getElementById('cfgNoClaimIncrement').value);
+            CONFIG.depreciationRemovalPercent = parseFloat(document.getElementById('cfgDepRemoval').value);
+            CONFIG.theftOriginalPartsPercent = parseFloat(document.getElementById('cfgTheftParts').value);
+            CONFIG.noProportionalRulePercent = parseFloat(document.getElementById('cfgNoProportional').value);
+            CONFIG.fivePercentCoverage = parseFloat(document.getElementById('cfgFivePercent').value);
+            CONFIG.transportationAmountRial = parseFloat(document.getElementById('cfgTransportAmount').value);
+
+            localStorage.setItem('bimeh_config', JSON.stringify(CONFIG));
+            settingsModal.classList.add('hidden');
+            alert('ضرایب جدید با موفقیت ذخیره شدند و در محاسبات بعدی اعمال می‌شوند.');
+        });
+
+        // بازنشانی به تنظیمات اولیه کارخانه
+        btnResetSettings.addEventListener('click', () => {
+            if(confirm('آیا مطمئن هستید که می‌خواهید ضرایب به حالت اولیه بازگردند؟')) {
+                CONFIG = { ...DEFAULT_CONFIG };
+                localStorage.removeItem('bimeh_config');
+                settingsModal.classList.add('hidden');
+                alert('تنظیمات به حالت اولیه بازگشت.');
+            }
+        });
+
+        btnCalculate.addEventListener('click', calculatePremium);
+    </script>
+</body>
+</html>
